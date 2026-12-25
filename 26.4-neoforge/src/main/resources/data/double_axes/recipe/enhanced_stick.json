@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "hammers"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    " c ",
+    "aba"
+  ],
+  "key": {
+    "a": "minecraft:iron_nugget",
+    "b": "minecraft:stick",
+    "c": "minecraft:leather"
+  },
+  "result": {
+    "id": "double_axes:enhanced_stick",
+    "count": 1
+  }
+}

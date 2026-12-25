@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "hammers:thunderstrike",
+      "required": false
+    },
+    {
+      "id": "spades:quake",
+      "required": false
+    }
+  ]
+}

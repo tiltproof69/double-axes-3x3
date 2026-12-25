@@ -1,0 +1,60 @@
+{
+  "parent": "double_axes:tools/timber",
+  "display": {
+    "icon": {
+      "id": "double_axes:golden_double_axe"
+    },
+    "title": {
+      "translate": "advancements.double_axes.whirlwind.title"
+    },
+    "description": {
+      "translate": "advancements.double_axes.whirlwind.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_tool": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "double_axes:copper_double_axe",
+              "double_axes:diamond_double_axe",
+              "double_axes:golden_double_axe",
+              "double_axes:iron_double_axe",
+              "double_axes:netherite_double_axe",
+              "double_axes:stone_double_axe",
+              "double_axes:wooden_double_axe",
+              "double_axes:enhanced_copper_double_axe",
+              "double_axes:enhanced_diamond_double_axe",
+              "double_axes:enhanced_golden_double_axe",
+              "double_axes:enhanced_iron_double_axe",
+              "double_axes:enhanced_netherite_double_axe",
+              "double_axes:enhanced_stone_double_axe",
+              "double_axes:enhanced_wooden_double_axe"
+            ],
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantment": "double_axes:whirlwind",
+                  "levels": {
+                    "min": 1
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_tool"
+    ]
+  ]
+}

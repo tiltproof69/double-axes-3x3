@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "double_axes",
+  "version": "2.3",
+  "name": "Double Axes 3x3!",
+  "description": "Tiered double axes that chop a 3x3 area in one swing, fell whole trees, and throw a spinning axe through mobs. Part of the 3x3 family with Hammers, Spades and Spaxers.",
+  "authors": [
+    "Marvvinekk"
+  ],
+  "contact": {
+    "homepage": "https://www.curseforge.com/members/marvvinekk/projects",
+    "issues": "https://github.com/tiltproof69/double-axes-3x3/issues"
+  },
+  "license": "MIT",
+  "icon": "logo.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.marvvinekk.doubleaxes.DoubleAxesMod"
+    ],
+    "client": [
+      "com.marvvinekk.doubleaxes.DoubleAxesClient"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "double_axes.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.17.2",
+    "minecraft": ">=1.21.8 <1.21.9",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

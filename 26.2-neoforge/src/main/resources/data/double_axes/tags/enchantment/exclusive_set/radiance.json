@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "hammers:radiance",
+      "required": false
+    },
+    {
+      "id": "spades:radiance",
+      "required": false
+    },
+    {
+      "id": "spaxers:radiance",
+      "required": false
+    }
+  ]
+}

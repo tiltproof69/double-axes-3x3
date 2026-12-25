@@ -1,0 +1,79 @@
+package com.marvvinekk.doubleaxes.item;
+
+import com.marvvinekk.doubleaxes.area.AreaUse;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.ToolActions;
+
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.network.chat.Component;
+import net.minecraft.core.BlockPos;
+
+import java.util.List;
+
+import com.marvvinekk.doubleaxes.init.DoubleAxesTabs;
+import com.marvvinekk.doubleaxes.area.AxeConfig;
+import com.marvvinekk.doubleaxes.area.AxeBreaking;
+import com.marvvinekk.doubleaxes.area.AxeArea;
+
+public class DoubleAxeItem extends AxeItem {
+	public DoubleAxeItem(DoubleAxeTier tier) {
+		super(tier.tier(), tier.attackDamage(), tier.attackSpeed(), tier.fireResistant() ? new Item.Properties().fireResistant() : new Item.Properties());
+	}
+
+	@Override
+	protected boolean allowedIn(CreativeModeTab tab) {
+		return DoubleAxesTabs.shows(tab);
+	}
+
+	@Override
+	public boolean mineBlock(ItemStack stack, Level level, BlockState state, BlockPos pos, LivingEntity entity) {
+		boolean result = super.mineBlock(stack, level, state, pos, entity);
+		AxeBreaking.afterMine(level, pos, entity, stack);
+		return result;
+	}
+
+	@Override
+	public InteractionResult useOn(UseOnContext context) {
+		Level level = context.getLevel();
+		BlockPos origin = context.getClickedPos();
+		boolean strip = level.getBlockState(origin).getToolModifiedState(context, ToolActions.AXE_STRIP, true) != null;
+		InteractionResult result = super.useOn(context);
+		if (strip && AxeConfig.AREA.get() && result.consumesAction() && !level.isClientSide() && context.getPlayer() instanceof ServerPlayer player && !player.isShiftKeyDown()) {
+			for (BlockPos pos : AxeArea.plane(origin, context.getClickedFace(), AxeArea.radius(context.getItemInHand()))) {
+				if (pos.equals(origin))
+					continue;
+				UseOnContext at = new UseOnContext(level, player, context.getHand(), context.getItemInHand(), new BlockHitResult(Vec3.atCenterOf(pos), context.getClickedFace(), pos, false));
+				if (level.getBlockState(pos).getToolModifiedState(at, ToolActions.AXE_STRIP, true) == null || !AreaUse.allowed(player, level, context.getHand(), pos, context.getClickedFace(), context.getItemInHand()))
+					continue;
+				BlockState stripped = level.getBlockState(pos).getToolModifiedState(at, ToolActions.AXE_STRIP, false);
+				if (stripped != null)
+					level.setBlock(pos, stripped, 11);
+			}
+		}
+		return result;
+	}
+
+	public static boolean changes(UseOnContext context) {
+		BlockState state = context.getLevel().getBlockState(context.getClickedPos());
+		return state.getToolModifiedState(context, ToolActions.AXE_STRIP, true) != null || state.getToolModifiedState(context, ToolActions.AXE_SCRAPE, true) != null
+				|| state.getToolModifiedState(context, ToolActions.AXE_WAX_OFF, true) != null;
+	}
+
+	@Override
+	public void appendHoverText(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
+		super.appendHoverText(stack, level, tooltip, flag);
+		tooltip.add(Component.translatable("tooltip.double_axes.sneak"));
+		tooltip.add(Component.translatable("tooltip.double_axes.preview"));
+	}
+}

@@ -1,0 +1,61 @@
+package com.marvvinekk.doubleaxes.enchantment;
+
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.tags.TagKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
+
+import java.util.Set;
+
+import com.marvvinekk.doubleaxes.area.Family;
+
+public class FamilyEnchantment extends Enchantment {
+	private static final Set<String> POWERS = Set.of("thunderstrike", "whirlwind", "quake");
+	private final String name;
+	private final boolean shared;
+	private final boolean treasure;
+
+	public FamilyEnchantment(String name, boolean shared, boolean treasure, int maxLevel, int weight, int anvilCost, TagKey<Item> supported) {
+		super(Enchantment.definition(supported, weight, maxLevel, Enchantment.dynamicCost(base(name), 10), Enchantment.dynamicCost(base(name) + 50, 10), anvilCost, EquipmentSlot.values()));
+		this.name = name;
+		this.shared = shared;
+		this.treasure = treasure;
+	}
+
+	@Override
+	public boolean isTreasureOnly() {
+		return treasure;
+	}
+
+	@Override
+	public boolean isDiscoverable() {
+		return !shared || Family.isLead();
+	}
+
+	@Override
+	public boolean isTradeable() {
+		return !shared || Family.isLead();
+	}
+
+	@Override
+	protected boolean checkCompatibility(Enchantment other) {
+		if (!super.checkCompatibility(other))
+			return false;
+		if ("molten_core".equals(name) && other == net.minecraft.world.item.enchantment.Enchantments.SILK_TOUCH)
+			return false;
+		ResourceLocation id = BuiltInRegistries.ENCHANTMENT.getKey(other);
+		if (id == null || !Family.isFamily(id.getNamespace()))
+			return true;
+		return !id.getPath().equals(name) && !(POWERS.contains(name) && POWERS.contains(id.getPath()));
+	}
+
+	private static int base(String name) {
+		return switch (name) {
+			case "magnetism", "radiance", "tunneler" -> 5;
+			case "seismic_shift", "thunderstrike", "whirlwind", "quake" -> 25;
+			default -> 15;
+		};
+	}
+}

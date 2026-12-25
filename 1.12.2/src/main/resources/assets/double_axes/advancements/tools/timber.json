@@ -1,0 +1,214 @@
+{
+  "parent": "double_axes:tools/root",
+  "display": {
+    "icon": {
+      "item": "double_axes:diamond_double_axe"
+    },
+    "title": {
+      "translate": "advancements.double_axes.timber.title"
+    },
+    "description": {
+      "translate": "advancements.double_axes.timber.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_diamond_double_axe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "double_axes:diamond_double_axe",
+            "enchantments": [
+              {
+                "enchantment": "double_axes:timber",
+                "levels": {
+                  "min": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "has_golden_double_axe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "double_axes:golden_double_axe",
+            "enchantments": [
+              {
+                "enchantment": "double_axes:timber",
+                "levels": {
+                  "min": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "has_iron_double_axe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "double_axes:iron_double_axe",
+            "enchantments": [
+              {
+                "enchantment": "double_axes:timber",
+                "levels": {
+                  "min": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "has_stone_double_axe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "double_axes:stone_double_axe",
+            "enchantments": [
+              {
+                "enchantment": "double_axes:timber",
+                "levels": {
+                  "min": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "has_wooden_double_axe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "double_axes:wooden_double_axe",
+            "enchantments": [
+              {
+                "enchantment": "double_axes:timber",
+                "levels": {
+                  "min": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "has_enhanced_diamond_double_axe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "double_axes:enhanced_diamond_double_axe",
+            "enchantments": [
+              {
+                "enchantment": "double_axes:timber",
+                "levels": {
+                  "min": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "has_enhanced_golden_double_axe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "double_axes:enhanced_golden_double_axe",
+            "enchantments": [
+              {
+                "enchantment": "double_axes:timber",
+                "levels": {
+                  "min": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "has_enhanced_iron_double_axe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "double_axes:enhanced_iron_double_axe",
+            "enchantments": [
+              {
+                "enchantment": "double_axes:timber",
+                "levels": {
+                  "min": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "has_enhanced_stone_double_axe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "double_axes:enhanced_stone_double_axe",
+            "enchantments": [
+              {
+                "enchantment": "double_axes:timber",
+                "levels": {
+                  "min": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "has_enhanced_wooden_double_axe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "double_axes:enhanced_wooden_double_axe",
+            "enchantments": [
+              {
+                "enchantment": "double_axes:timber",
+                "levels": {
+                  "min": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_diamond_double_axe",
+      "has_enhanced_diamond_double_axe",
+      "has_enhanced_golden_double_axe",
+      "has_enhanced_iron_double_axe",
+      "has_enhanced_stone_double_axe",
+      "has_enhanced_wooden_double_axe",
+      "has_golden_double_axe",
+      "has_iron_double_axe",
+      "has_stone_double_axe",
+      "has_wooden_double_axe"
+    ]
+  ]
+}

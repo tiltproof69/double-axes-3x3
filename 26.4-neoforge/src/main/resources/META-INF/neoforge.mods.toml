@@ -1,0 +1,29 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+issueTrackerURL="https://github.com/tiltproof69/double-axes-3x3/issues"
+
+[[mods]]
+modId="double_axes"
+version="2.3"
+displayName="Double Axes 3x3!"
+displayURL="https://www.curseforge.com/members/marvvinekk/projects"
+bannerFile="logo.png"
+iconFile="logo.png"
+credits="Dev & Artist: Marvvinekk"
+authors="Marvvinekk"
+description="Tiered double axes that chop a 3x3 area in one swing, fell whole trees, and throw a spinning axe through mobs. Part of the 3x3 family with Hammers, Spades and Spaxers."
+
+[[dependencies.double_axes]]
+    modId="neoforge"
+    type="required"
+    versionRange="[26.4.0.25-beta,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.double_axes]]
+    modId="minecraft"
+    type="required"
+    versionRange="[26.4,26.5)"
+    ordering="AFTER"
+    side="BOTH"

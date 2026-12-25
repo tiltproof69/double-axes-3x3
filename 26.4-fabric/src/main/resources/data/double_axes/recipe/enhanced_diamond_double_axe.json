@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "aba",
+    "aca",
+    " c "
+  ],
+  "key": {
+    "a": "minecraft:diamond",
+    "b": "minecraft:diamond_block",
+    "c": "#forge:es"
+  },
+  "result": {
+    "id": "double_axes:enhanced_diamond_double_axe",
+    "count": 1
+  }
+}

@@ -1,0 +1,21 @@
+package com.marvvinekk.doubleaxes.mixin;
+
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.Mixin;
+
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
+
+import com.marvvinekk.doubleaxes.area.EmptyHand;
+
+@Mixin(ItemInHandLayer.class)
+public abstract class ThirdPersonHandMixin {
+	@ModifyVariable(method = "renderArmWithItem", at = @At("HEAD"), argsOnly = true, require = 0)
+	private ItemStack doubleAxes$emptyHand(ItemStack stack, LivingEntity holder, ItemStack held, ItemDisplayContext context, HumanoidArm arm) {
+		return arm == holder.getMainArm() ? EmptyHand.shown(holder, stack) : stack;
+	}
+}

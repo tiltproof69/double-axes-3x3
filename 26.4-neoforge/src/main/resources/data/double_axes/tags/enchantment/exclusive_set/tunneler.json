@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "hammers:tunneler",
+      "required": false
+    },
+    {
+      "id": "spades:tunneler",
+      "required": false
+    },
+    {
+      "id": "spaxers:tunneler",
+      "required": false
+    }
+  ]
+}

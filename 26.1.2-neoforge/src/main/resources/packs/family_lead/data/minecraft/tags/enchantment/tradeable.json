@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "double_axes:seismic_shift",
+    "double_axes:tunneler",
+    "double_axes:magnetism",
+    "double_axes:molten_core",
+    "double_axes:radiance"
+  ]
+}

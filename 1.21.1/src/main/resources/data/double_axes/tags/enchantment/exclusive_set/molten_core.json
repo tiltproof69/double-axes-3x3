@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:silk_touch",
+    {
+      "id": "hammers:molten_core",
+      "required": false
+    },
+    {
+      "id": "spades:molten_core",
+      "required": false
+    },
+    {
+      "id": "spaxers:molten_core",
+      "required": false
+    }
+  ]
+}

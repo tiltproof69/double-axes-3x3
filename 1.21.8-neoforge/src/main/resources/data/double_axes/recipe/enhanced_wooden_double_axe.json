@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "aba",
+    "aca",
+    " c "
+  ],
+  "key": {
+    "a": "#minecraft:planks",
+    "b": "#minecraft:logs",
+    "c": "#forge:es"
+  },
+  "result": {
+    "id": "double_axes:enhanced_wooden_double_axe",
+    "count": 1
+  }
+}

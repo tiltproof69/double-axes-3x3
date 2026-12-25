@@ -1,0 +1,50 @@
+{
+  "display": {
+    "icon": {
+      "id": "double_axes:iron_double_axe"
+    },
+    "title": {
+      "translate": "advancements.double_axes.root.title"
+    },
+    "description": {
+      "translate": "advancements.double_axes.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:textures/block/spruce_planks.png"
+  },
+  "criteria": {
+    "has_tool": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "double_axes:copper_double_axe",
+              "double_axes:diamond_double_axe",
+              "double_axes:golden_double_axe",
+              "double_axes:iron_double_axe",
+              "double_axes:netherite_double_axe",
+              "double_axes:stone_double_axe",
+              "double_axes:wooden_double_axe",
+              "double_axes:enhanced_copper_double_axe",
+              "double_axes:enhanced_diamond_double_axe",
+              "double_axes:enhanced_golden_double_axe",
+              "double_axes:enhanced_iron_double_axe",
+              "double_axes:enhanced_netherite_double_axe",
+              "double_axes:enhanced_stone_double_axe",
+              "double_axes:enhanced_wooden_double_axe"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_tool"
+    ]
+  ]
+}

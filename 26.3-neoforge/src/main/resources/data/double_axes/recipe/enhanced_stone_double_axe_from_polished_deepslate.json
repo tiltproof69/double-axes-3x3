@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "aba",
+    "aca",
+    " c "
+  ],
+  "key": {
+    "a": "#minecraft:stone_tool_materials",
+    "b": "minecraft:polished_deepslate",
+    "c": "#forge:es"
+  },
+  "result": {
+    "id": "double_axes:enhanced_stone_double_axe",
+    "count": 1
+  }
+}

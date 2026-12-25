@@ -1,0 +1,6 @@
+{
+  "parent": "item/handheld",
+  "textures": {
+    "layer0": "double_axes:items/wooden_double_axe"
+  }
+}

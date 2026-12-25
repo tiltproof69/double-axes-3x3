@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smithing_transform",
+  "base": "double_axes:diamond_double_axe",
+  "addition": "minecraft:netherite_ingot",
+  "result": {
+    "id": "double_axes:netherite_double_axe"
+  }
+}
