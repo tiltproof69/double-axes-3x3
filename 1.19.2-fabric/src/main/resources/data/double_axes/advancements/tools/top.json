@@ -1,0 +1,37 @@
+{
+  "parent": "double_axes:tools/enhanced",
+  "display": {
+    "icon": {
+      "item": "double_axes:enhanced_netherite_double_axe"
+    },
+    "title": {
+      "translate": "advancements.double_axes.top.title"
+    },
+    "description": {
+      "translate": "advancements.double_axes.top.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_tool": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "double_axes:enhanced_netherite_double_axe"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_tool"
+    ]
+  ]
+}

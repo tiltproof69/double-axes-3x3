@@ -1,0 +1,43 @@
+{
+  "parent": "double_axes:tools/root",
+  "display": {
+    "icon": {
+      "item": "double_axes:enhanced_iron_double_axe"
+    },
+    "title": {
+      "translate": "advancements.double_axes.enhanced.title"
+    },
+    "description": {
+      "translate": "advancements.double_axes.enhanced.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_tool": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "double_axes:enhanced_copper_double_axe",
+              "double_axes:enhanced_diamond_double_axe",
+              "double_axes:enhanced_golden_double_axe",
+              "double_axes:enhanced_iron_double_axe",
+              "double_axes:enhanced_netherite_double_axe",
+              "double_axes:enhanced_stone_double_axe",
+              "double_axes:enhanced_wooden_double_axe"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_tool"
+    ]
+  ]
+}

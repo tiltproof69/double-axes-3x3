@@ -15,7 +15,7 @@ import zipfile
 
 import versions
 
-MOD, TOOL = "double_axes", "double_axes:iron_double axe"
+MOD, TOOL = "double_axes", "double_axes:iron_double_axe"
 FORGE = "https://maven.minecraftforge.net/net/minecraftforge/forge/{0}/forge-{0}-installer.jar"
 NEOFORGE = "https://maven.neoforged.net/releases/net/neoforged/neoforge/{0}/neoforge-{0}-installer.jar"
 FABRIC = "https://meta.fabricmc.net/v2/versions/loader/{0}/{1}/1.1.1/server/jar"

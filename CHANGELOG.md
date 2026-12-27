@@ -5,7 +5,7 @@
 The biggest update so far. If you come from 1.5.2, this is what's different:
 
 **New**
-- **21 versions** in one go: Minecraft 1.12.2 to 26.4.1, on Forge, NeoForge and Fabric.
+- **22 versions** in one go: Minecraft 1.12.2 to 26.4.1, on Forge, NeoForge and Fabric.
 - **Preview:** an outline shows every block your next swing takes. It's on from the start, right-click in the air to switch it off or on.
 - **3x3 stripping:** right-click a log and the logs around it get stripped too. Sneak for just one.
 - **Timber:** chop one log and the whole tree comes down, up to 128 logs. The leaves drop right away and a sapling gets planted. Your log walls stay.
